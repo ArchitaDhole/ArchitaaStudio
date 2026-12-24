@@ -142,8 +142,6 @@ button {
   gap: 55px;
   padding-top: 80px;
   padding-bottom: 90px;
-  background-image:
-    url("/hero-bg.png");
   /* Enlarge and shift the artwork right so more of the morpankh
      appears around the code card instead of directly underneath it. */
   background-size: 125% auto;
