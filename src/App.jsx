@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -18,6 +19,8 @@ import {
   Sparkles,
   Monitor,
   Clock3,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { supabase } from "./supabase";
 import "./App.css";
@@ -116,6 +119,14 @@ function App() {
     window.location.hash === "#dashboard"
   );
 
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("architaa-theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
   useEffect(() => {
     const handleHash = () => {
       setIsDashboard(window.location.hash === "#dashboard");
@@ -125,12 +136,24 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem("architaa-theme", theme);
+    } catch {
+      // Theme still works for this session if storage is unavailable.
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  };
+
   if (isDashboard) {
     return <Dashboard />;
   }
 
   return (
-    <div className="site">
+    <div className={`site ${theme === "light" ? "light-theme" : ""}`}>
       <header className="navbar">
         <a href="#home" className="brand">
           <span className="brand-icon">A</span>
@@ -161,13 +184,24 @@ function App() {
           </a>
         </nav>
 
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <div className="navbar-actions">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </header>
 
       <main>
