@@ -119,11 +119,13 @@ function App() {
     window.location.hash === "#dashboard"
   );
 
+  // Light theme by default, but preserve a visitor's saved preference.
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("architaa-theme") || "dark";
+      const savedTheme = localStorage.getItem("architaa-theme");
+      return savedTheme || "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
 
